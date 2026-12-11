@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: xatirlatma-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DB_PATH
+        value: /var/data/reminders.db
+      - key: PYTHON_VERSION
+        value: 3.12.8
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
